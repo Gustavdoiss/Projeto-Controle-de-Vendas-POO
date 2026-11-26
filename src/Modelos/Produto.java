@@ -1,0 +1,57 @@
+package Modelos;
+
+public class Produto extends Dado {
+    private String descricao;
+    private double valorCompra;
+    private double valorVenda;
+    private int qntEstoque;
+    private int estoqueMin;
+
+    public Produto(String descricao, double valorCompra, double valorVenda, int qntEstoque, int estoqueMin) {
+        this.descricao = descricao;
+        this.valorCompra = valorCompra;
+        this.valorVenda = valorVenda;
+        this.qntEstoque = qntEstoque;
+        this.estoqueMin = estoqueMin;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public double getValorCompra() {
+        return valorCompra;
+    }
+
+    public void setValorCompra(double valorCompra) {
+        this.valorCompra = valorCompra;
+    }
+
+    public double getValorVenda() {
+        return valorVenda;
+    }
+
+    public void setValorVenda(double valorVenda) {
+        this.valorVenda = valorVenda;
+    }
+
+    public int getQntEstoque() {
+        return qntEstoque;
+    }
+
+    public void setQntEstoque(int qntEstoque) {
+        this.qntEstoque = qntEstoque;
+    }
+
+    public int getEstoqueMin() {
+        return estoqueMin;
+    }
+
+    public void setEstoqueMin(int estoqueMin) {
+        this.estoqueMin = estoqueMin;
+    }
+}
