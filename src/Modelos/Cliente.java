@@ -34,4 +34,14 @@ public class Cliente extends Dado {
     public void setTelefone(String telefone) {
         this.telefone = telefone;
     }
+
+    @Override
+    public String toString() {
+        return String.format("{ codigo: %d, nome: %s, endereco: %s, telefone: %s}", this.getCodigo(), nome, endereco, telefone);
+    }
+
+    @Override
+    public Dado stringToDado(String dado) {
+        return null;
+    }
 }

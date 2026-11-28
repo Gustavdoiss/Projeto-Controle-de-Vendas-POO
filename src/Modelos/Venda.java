@@ -15,6 +15,16 @@ public class Venda extends Dado {
         this.cliente = cliente;
     }
 
+    @Override
+    public String toString() {
+        return String.format("{ codigo: %d, dataVenda: %s, tipo: %s, codigoCliente: %d, dataVencimento: %s}", this.getCodigo(), this.dataVenda.toString(), tipo, this.cliente.getCodigo(), this.dataVencimento);
+    }
+
+    @Override
+    public Dado stringToDado(String dado) {
+        return null;
+    }
+
     public Date getDataVenda() {
         return dataVenda;
     }

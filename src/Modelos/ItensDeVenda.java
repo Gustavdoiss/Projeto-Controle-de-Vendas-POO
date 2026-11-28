@@ -13,6 +13,11 @@ public class ItensDeVenda {
         this.precoPago = precoPago;
     }
 
+    @Override
+    public String toString() {
+        return String.format("{ codigo: %d, codigoProduto: %d, qtdeVendida: %d, precoPago: %.2f}", venda.getCodigo(), produto.getCodigo(), qntVendida, precoPago);
+    }
+
     public Venda getVenda() {
         return venda;
     }

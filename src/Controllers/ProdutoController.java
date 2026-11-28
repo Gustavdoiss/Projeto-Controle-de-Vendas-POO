@@ -1,4 +1,8 @@
 package Controllers;
 
-public class ProdutoController {
+public abstract class ProdutoController {
+    public static String novoProduto() {
+
+        return "";
+    }
 }

@@ -15,6 +15,16 @@ public class Produto extends Dado {
         this.estoqueMin = estoqueMin;
     }
 
+    @Override
+    public String toString() {
+        return String.format("{ codigo: %d, descricao: %s, valorComrpa: %.2f, valorVenda; %.2f, qntEstoque: %d, estoqueMin: %d}", this.getCodigo(), descricao, valorCompra, valorVenda, qntEstoque, estoqueMin);
+    }
+
+    @Override
+    public Dado stringToDado(String dado) {
+        return null;
+    }
+
     public String getDescricao() {
         return descricao;
     }

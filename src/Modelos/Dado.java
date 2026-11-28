@@ -7,6 +7,8 @@ public abstract class Dado {
         this.codigo = (int) (Math.random() + 1) * 32;
     }
 
+    public abstract Dado stringToDado(String dado);
+
     public int getCodigo() {
         return codigo;
     }
