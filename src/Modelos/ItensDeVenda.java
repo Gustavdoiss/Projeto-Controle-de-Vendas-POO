@@ -15,7 +15,7 @@ public class ItensDeVenda {
 
     @Override
     public String toString() {
-        return String.format("{ codigo: %d, codigoProduto: %d, qtdeVendida: %d, precoPago: %.2f}", venda.getCodigo(), produto.getCodigo(), qntVendida, precoPago);
+        return String.format("%d;%d;%d;%.2f", venda.getCodigo(), produto.getCodigo(), qntVendida, precoPago);
     }
 
     public Venda getVenda() {

@@ -17,7 +17,7 @@ public class Produto extends Dado {
 
     @Override
     public String toString() {
-        return String.format("{ codigo: %d, descricao: %s, valorComrpa: %.2f, valorVenda; %.2f, qntEstoque: %d, estoqueMin: %d}", this.getCodigo(), descricao, valorCompra, valorVenda, qntEstoque, estoqueMin);
+        return String.format("%d;%s;%.2f;%.2f;%d;%d", this.getCodigo(), descricao, valorCompra, valorVenda, qntEstoque, estoqueMin);
     }
 
     @Override

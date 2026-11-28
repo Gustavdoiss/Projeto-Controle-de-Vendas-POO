@@ -37,7 +37,7 @@ public class Cliente extends Dado {
 
     @Override
     public String toString() {
-        return String.format("{ codigo: %d, nome: %s, endereco: %s, telefone: %s}", this.getCodigo(), nome, endereco, telefone);
+        return String.format("%d;%s;%s;%s", this.getCodigo(), nome, endereco, telefone);
     }
 
     @Override
