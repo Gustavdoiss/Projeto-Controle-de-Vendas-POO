@@ -11,6 +11,13 @@ public class Cliente extends Dado {
         this.telefone = telefone;
     }
 
+    public Cliente(String[] atributos) {
+        super(Integer.parseInt(atributos[0]));
+        this.nome = atributos[1];
+        this.endereco = atributos[2];
+        this.telefone = atributos[3];
+    }
+
     public String getNome() {
         return nome;
     }
