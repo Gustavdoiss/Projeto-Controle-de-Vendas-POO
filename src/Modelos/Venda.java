@@ -1,6 +1,7 @@
 package Modelos;
 
 import java.util.Date;
+import java.util.Locale;
 
 public class Venda extends Dado {
     private Date    dataVenda;
@@ -17,7 +18,7 @@ public class Venda extends Dado {
 
     @Override
     public String toString() {
-        return String.format("%d;%s;%s;%d;%s", this.getCodigo(), this.dataVenda.toString(), tipo, this.cliente.getCodigo(), this.dataVencimento);
+        return String.format(Locale.US, "%d;%s;%s;%d;%s", this.getCodigo(), this.dataVenda.toString(), tipo, this.cliente.getCodigo(), this.dataVencimento);
     }
 
     @Override

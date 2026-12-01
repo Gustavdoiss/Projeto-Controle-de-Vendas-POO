@@ -2,16 +2,13 @@ package Arquivos;
 
 import Excecoes.ArquivoVazioException;
 import Excecoes.AssociadoVendaException;
-import Excecoes.CaminhoIncorretoException;
 import Excecoes.CodigoDesconhecidoException;
 import Modelos.Cliente;
 import Modelos.Dado;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,10 +33,29 @@ public class ArquivoClientes extends Arquivo implements ManutencaoArquivos {
             }
 
         } catch (IOException erro) {
-            throw new IOException("Erro ao ler dados do arquivo!\n" + erro.getMessage());
+            throw new IOException("Erro ao ler dados do arquivo!\n" + erro);
         }
 
         return dados;
+    }
+
+    @Override
+    public void cadastrar(String conteudo) throws IOException {
+        try {
+
+        }
+
+        try {
+            Files.writeString(
+                    arquivo,
+                    conteudo + "\n",
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.APPEND
+            );
+        }catch (IOException erro) {
+            throw new IOException("Não foi possível encontrar cadastrar o Cliente!\n" + erro);
+        }
     }
 
     @Override
@@ -54,22 +70,7 @@ public class ArquivoClientes extends Arquivo implements ManutencaoArquivos {
 
             return null;
         }catch (IOException error) {
-            throw new IOException("Não foi possível consultar o Cliente!\n" + error.getMessage());
-        }
-    }
-
-    @Override
-    public void cadastrar(String conteudo) throws IOException {
-        try {
-            Files.writeString(
-                    arquivo,
-                    conteudo + "\n",
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND
-            );
-        }catch (IOException erro) {
-            throw new IOException("Não foi possível encontrar cadastrar o Cliente!\n" + erro.getMessage());
+            throw new IOException("Não foi possível consultar o Cliente!\n" + error);
         }
     }
 
@@ -86,7 +87,7 @@ public class ArquivoClientes extends Arquivo implements ManutencaoArquivos {
                     for (String venda : vendas) {
                         String[] atributosVenda = venda.split(";");
                         if (atributosVenda[3].equals(String.valueOf(codigo))) {
-                            throw new AssociadoVendaException("Arquivo associado à venda Nº " + atributosVenda[0]);
+                            throw new AssociadoVendaException("Cliente associado à venda Nº " + atributosVenda[0]);
                         }
                     }
                     found = true;
@@ -126,7 +127,7 @@ public class ArquivoClientes extends Arquivo implements ManutencaoArquivos {
 
             if (!found) throw new CodigoDesconhecidoException("Cliente não encontrado no banco de dados");
         }catch (IOException error) {
-            throw new IOException("Não foi possível excluir o dado!\n" + error.getMessage());
+            throw new IOException("Não foi possível excluir o dado!\n" + error);
         }
     }
 }

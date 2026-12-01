@@ -1,5 +1,7 @@
 package Modelos;
 
+import java.util.Locale;
+
 public class Cliente extends Dado {
     private String nome;
     private String endereco;
@@ -44,7 +46,7 @@ public class Cliente extends Dado {
 
     @Override
     public String toString() {
-        return String.format("%d;%s;%s;%s", this.getCodigo(), nome, endereco, telefone);
+        return String.format(Locale.US, "%d;%s;%s;%s", this.getCodigo(), nome, endereco, telefone);
     }
 
     @Override

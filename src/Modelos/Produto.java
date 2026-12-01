@@ -1,5 +1,7 @@
 package Modelos;
 
+import java.util.Locale;
+
 public class Produto extends Dado {
     private String descricao;
     private double valorCompra;
@@ -15,9 +17,18 @@ public class Produto extends Dado {
         this.estoqueMin = estoqueMin;
     }
 
+    public Produto(String[] atributos) {
+        super(Integer.parseInt(atributos[0]));
+        this.descricao = atributos[1];
+        this.valorCompra = Double.parseDouble(atributos[2]);
+        this.valorVenda = Double.parseDouble(atributos[3]);
+        this.qntEstoque = Integer.parseInt(atributos[4]);
+        this.estoqueMin = Integer.parseInt(atributos[5]);
+    }
+
     @Override
     public String toString() {
-        return String.format("%d;%s;%.2f;%.2f;%d;%d", this.getCodigo(), descricao, valorCompra, valorVenda, qntEstoque, estoqueMin);
+        return String.format(Locale.US, "%d;%s;%.2f;%.2f;%d;%d", this.getCodigo(), descricao, valorCompra, valorVenda, qntEstoque, estoqueMin);
     }
 
     @Override

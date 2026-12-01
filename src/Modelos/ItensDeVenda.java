@@ -1,5 +1,7 @@
 package Modelos;
 
+import java.util.Locale;
+
 public class ItensDeVenda {
     private Venda venda;
     private Produto produto;
@@ -15,7 +17,7 @@ public class ItensDeVenda {
 
     @Override
     public String toString() {
-        return String.format("%d;%d;%d;%.2f", venda.getCodigo(), produto.getCodigo(), qntVendida, precoPago);
+        return String.format(Locale.US, "%d;%d;%d;%.2f", venda.getCodigo(), produto.getCodigo(), qntVendida, precoPago);
     }
 
     public Venda getVenda() {
