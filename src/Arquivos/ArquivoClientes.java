@@ -40,15 +40,13 @@ public class ArquivoClientes extends Arquivo implements ManutencaoArquivos {
     }
 
     @Override
-    public void cadastrar(String conteudo) throws IOException {
-        try {
-
-        }
+    public void cadastrar(Dado cliente) throws IOException {
+        String clienteIdentificado = getDadoIdentificado(cliente);
 
         try {
             Files.writeString(
                     arquivo,
-                    conteudo + "\n",
+                    clienteIdentificado + "\n",
                     StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE,
                     StandardOpenOption.APPEND

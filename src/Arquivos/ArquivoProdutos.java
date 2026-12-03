@@ -42,11 +42,13 @@ public class ArquivoProdutos extends Arquivo implements ManutencaoArquivos {
     }
 
     @Override
-    public void cadastrar(String conteudo) throws IOException {
+    public void cadastrar(Dado produto) throws IOException {
+        String produtoIdentificado = getDadoIdentificado(produto);
+
         try {
             Files.writeString(
                     arquivo,
-                    conteudo + "\n",
+                    produtoIdentificado + "\n",
                     StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE,
                     StandardOpenOption.APPEND

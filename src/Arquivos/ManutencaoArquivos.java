@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.util.List;
 
 public interface ManutencaoArquivos {
-     void cadastrar(String conteudo) throws IOException;
+     void cadastrar(Dado conteudo) throws IOException;
      String consultar(int codigo) throws IOException;
      void excluir(int codigo, List<String> vendas) throws IOException ;
      void alterar(int codigo, Dado dado) throws IOException;

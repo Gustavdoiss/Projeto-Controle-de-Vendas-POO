@@ -14,7 +14,7 @@ public class Cliente extends Dado {
     }
 
     public Cliente(String[] atributos) {
-        super(Integer.parseInt(atributos[0]));
+        setCodigo(Integer.parseInt(atributos[0]));
         this.nome = atributos[1];
         this.endereco = atributos[2];
         this.telefone = atributos[3];

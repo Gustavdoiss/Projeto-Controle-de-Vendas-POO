@@ -1,10 +1,12 @@
 package Arquivos;
 
+import Excecoes.ArquivoVazioException;
 import Excecoes.CaminhoIncorretoException;
 import Modelos.Dado;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -15,6 +17,15 @@ public abstract class Arquivo {
 
     public Arquivo(String arquivo) {
         this.arquivo = Path.of(arquivo);
+        try {
+            if (this.arquivo.getParent() != null ) {
+                Files.createDirectories(this.arquivo.getParent());
+            }
+
+            if (!Files.exists(this.arquivo)) Files.createFile(this.arquivo);
+        }catch (IOException e){
+            System.out.println("Erro na criação do arquivo ->\n"+ e);
+        }
     }
 
     public void sobrescreverArquivo(List<String> dados) throws IOException {
@@ -35,4 +46,19 @@ public abstract class Arquivo {
     }
 
     public abstract List<Dado> getDadosArquivo() throws IOException;
+    
+    public String getDadoIdentificado(Dado dado) throws IOException {
+        String dadoIdentificado;
+
+        try {
+            List<Dado> dados = getDadosArquivo();
+            dado.setCodigo(dados.size() + 1);
+            dadoIdentificado = dado.toString();
+        }catch (ArquivoVazioException erro){
+            dado.setCodigo(1);
+            dadoIdentificado = dado.toString();
+        }
+        
+        return dadoIdentificado;
+    }
 }

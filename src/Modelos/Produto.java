@@ -18,7 +18,7 @@ public class Produto extends Dado {
     }
 
     public Produto(String[] atributos) {
-        super(Integer.parseInt(atributos[0]));
+        setCodigo(Integer.parseInt(atributos[0]));
         this.descricao = atributos[1];
         this.valorCompra = Double.parseDouble(atributos[2]);
         this.valorVenda = Double.parseDouble(atributos[3]);
