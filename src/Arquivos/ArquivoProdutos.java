@@ -74,6 +74,17 @@ public class ArquivoProdutos extends Arquivo implements ManutencaoArquivos {
         }
     }
 
+    public List<String> produtosIrregulares() throws IOException {
+        List<String> produtosIrregulares = new ArrayList<>();
+
+        for (Dado dado : getDadosArquivo()) {
+            Produto produto = (Produto) dado;
+            if (produto.getQntEstoque() < produto.getEstoqueMin()) produtosIrregulares.add(produto.toString());
+        }
+
+        return produtosIrregulares;
+    }
+
     @Override
     public void excluir(int codigo, List<String> items) throws IOException {
         try {

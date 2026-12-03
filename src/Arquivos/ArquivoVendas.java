@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardOpenOption;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -76,4 +77,16 @@ public class ArquivoVendas extends Arquivo {
         }
     }
 
+    public List<String> vendasPeriodo(LocalDate periodo1, LocalDate periodo2) throws IOException{
+        List<String> vendasPeriodo = new ArrayList<>();
+
+        for (Dado dado : getDadosArquivo()) {
+            Venda venda = (Venda) dado;
+            if (venda.getDataVenda().isAfter(periodo1) && venda.getDataVenda().isBefore(periodo2)) {
+                vendasPeriodo.add(venda.toString());
+            }
+        }
+
+        return vendasPeriodo;
+    }
 }
