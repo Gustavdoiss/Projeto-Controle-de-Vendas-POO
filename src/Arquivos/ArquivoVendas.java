@@ -1,9 +1,15 @@
 package Arquivos;
 
+import Excecoes.ArquivoVazioException;
+import Excecoes.VendaInvalidaException;
 import Modelos.Dado;
+import Modelos.Venda;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ArquivoVendas extends Arquivo {
@@ -13,11 +19,61 @@ public class ArquivoVendas extends Arquivo {
 
     @Override
     public List<Dado> getDadosArquivo() throws IOException {
-        return List.of();
+        List<String> dadosString;
+        List<Dado> dados = new ArrayList<>();
+
+        try {
+            dadosString = Files.readAllLines(arquivo, StandardCharsets.UTF_8);
+
+            if (dadosString.isEmpty()) throw new ArquivoVazioException("Arquivo sem dados preenchidos.");
+
+            for (String dado : dadosString) {
+                String[] atributos = dado.split(";");
+                dados.add(new Venda(atributos));
+            }
+
+        } catch (IOException erro) {
+            throw new IOException("Erro ao ler dados do arquivo!\n" + erro);
+        }
+
+        return dados;
     }
 
     public List<String> getVendasString() throws IOException {
         return Files.readAllLines(arquivo);
+    }
+
+    private boolean vendaValida(Venda venda, ArquivoClientes arquivoClientes) throws IOException {
+        boolean clienteCadastrado = false;
+
+        boolean vencimentoValido = venda.getDataVencimento().isAfter(venda.getDataVenda());
+
+        for (Dado dado : arquivoClientes.getDadosArquivo()) {
+            if (dado.getCodigo() == venda.getCodigo()) {
+                clienteCadastrado = true;
+                break;
+            }
+        }
+
+        return (clienteCadastrado && vencimentoValido);
+    }
+
+    public void gerarNotaFiscal(Dado venda, ArquivoClientes clientes) throws IOException {
+        if (!vendaValida((Venda) venda, clientes)) throw new VendaInvalidaException("Vencimento e/ou cliente inválido(s)!");
+
+        String notaIdentificada = getDadoIdentificado(venda);
+
+        try {
+            Files.writeString(
+                    arquivo,
+                    notaIdentificada + "\n",
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.APPEND
+            );
+        }catch (IOException erro) {
+            throw new IOException("Não foi possível encontrar emitir a Nota Fiscal!\n" + erro);
+        }
     }
 
 }
