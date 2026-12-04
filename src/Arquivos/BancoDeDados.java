@@ -4,6 +4,8 @@ import Excecoes.RotaInvalidaException;
 import Modelos.Dado;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.util.List;
 
 public class BancoDeDados {
     private ArquivoClientes   clientes;
@@ -56,6 +58,14 @@ public class BancoDeDados {
         }else {
             throw new RotaInvalidaException("Rota de cadastro inválida! (cliente | produto) -> " + rota);
         }
+    }
+
+    public List<String> consultarProdutosIrregulares() throws IOException {
+        return produtos.produtosIrregulares();
+    }
+
+    public List<String> consultarVendasPeriodo(LocalDate periodo1, LocalDate periodo2) throws IOException {
+        return vendas.vendasPeriodo(periodo1, periodo2);
     }
 
     public ArquivoClientes getClientes() {
