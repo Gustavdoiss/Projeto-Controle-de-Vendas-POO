@@ -48,9 +48,4 @@ public class Cliente extends Dado {
     public String toString() {
         return String.format(Locale.US, "%d;%s;%s;%s", this.getCodigo(), nome, endereco, telefone);
     }
-
-    @Override
-    public Dado stringToDado(String dado) {
-        return null;
-    }
 }

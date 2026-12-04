@@ -3,37 +3,42 @@ package Modelos;
 import java.util.Locale;
 
 public class ItensDeVenda {
-    private Venda venda;
-    private Produto produto;
-    private int qntVendida;
+    private int codigoVenda, codigoProduto, qntVendida;
     private double precoPago;
 
-    public ItensDeVenda(Venda venda, Produto produto, int qntVendida, double precoPago) {
-        this.venda = venda;
-        this.produto = produto;
+    public ItensDeVenda(int codigoVenda, int codigoProduto, int qntVendida, double precoPago) {
+        this.codigoVenda = codigoVenda;
+        this.codigoProduto = codigoProduto;
         this.qntVendida = qntVendida;
         this.precoPago = precoPago;
     }
 
+    public ItensDeVenda(String[] atributos) {
+        this.codigoVenda = Integer.parseInt(atributos[0]);
+        this.codigoProduto = Integer.parseInt(atributos[1]);
+        this.qntVendida = Integer.parseInt(atributos[2]);
+        this.precoPago = Double.parseDouble(atributos[3]);
+    }
+
     @Override
     public String toString() {
-        return String.format(Locale.US, "%d;%d;%d;%.2f", venda.getCodigo(), produto.getCodigo(), qntVendida, precoPago);
+        return String.format(Locale.US, "%d;%d;%d;%.2f", codigoVenda, codigoProduto, qntVendida, precoPago);
     }
 
-    public Venda getVenda() {
-        return venda;
+    public int getCodigoVenda() {
+        return codigoVenda;
     }
 
-    public void setVenda(Venda venda) {
-        this.venda = venda;
+    public void setCodigoVenda(int codigoVenda) {
+        this.codigoVenda = codigoVenda;
     }
 
-    public Produto getProduto() {
-        return produto;
+    public int getCodigoProduto() {
+        return codigoProduto;
     }
 
-    public void setProduto(Produto produto) {
-        this.produto = produto;
+    public void setCodigoProduto(int codigoProduto) {
+        this.codigoProduto = codigoProduto;
     }
 
     public int getQntVendida() {

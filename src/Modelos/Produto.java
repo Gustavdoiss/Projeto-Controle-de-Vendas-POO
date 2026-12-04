@@ -31,11 +31,6 @@ public class Produto extends Dado {
         return String.format(Locale.US, "%d;%s;%.2f;%.2f;%d;%d", this.getCodigo(), descricao, valorCompra, valorVenda, qntEstoque, estoqueMin);
     }
 
-    @Override
-    public Dado stringToDado(String dado) {
-        return null;
-    }
-
     public String getDescricao() {
         return descricao;
     }
