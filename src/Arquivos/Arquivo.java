@@ -70,17 +70,16 @@ public abstract class Arquivo {
     }
 
     public String getDadoIdentificado(Dado dado) throws IOException {
-        String dadoIdentificado;
-
         try {
-            List<Dado> dados = getDadosArquivo();
-            dado.setCodigo(dados.size() + 1);
-            dadoIdentificado = dado.toString();
+            int maiorCodigo = 0;
+            for (Dado d: getDadosArquivo()) {
+                if (d.getCodigo() > maiorCodigo) maiorCodigo = d.getCodigo();
+            }
+            dado.setCodigo(maiorCodigo + 1);
         }catch (ArquivoVazioException erro){
             dado.setCodigo(1);
-            dadoIdentificado = dado.toString();
         }
         
-        return dadoIdentificado;
+        return dado.toString();
     }
 }
