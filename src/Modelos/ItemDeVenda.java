@@ -2,18 +2,17 @@ package Modelos;
 
 import java.util.Locale;
 
-public class ItensDeVenda {
+public class ItemDeVenda {
     private int codigoVenda, codigoProduto, qntVendida;
     private double precoPago;
 
-    public ItensDeVenda(int codigoVenda, int codigoProduto, int qntVendida, double precoPago) {
-        this.codigoVenda = codigoVenda;
+    public ItemDeVenda(int codigoProduto, int qntVendida, double precoPago) {
         this.codigoProduto = codigoProduto;
         this.qntVendida = qntVendida;
         this.precoPago = precoPago;
     }
 
-    public ItensDeVenda(String[] atributos) {
+    public ItemDeVenda(String[] atributos) {
         this.codigoVenda = Integer.parseInt(atributos[0]);
         this.codigoProduto = Integer.parseInt(atributos[1]);
         this.qntVendida = Integer.parseInt(atributos[2]);

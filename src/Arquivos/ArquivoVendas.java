@@ -22,29 +22,35 @@ public class ArquivoVendas extends Arquivo {
     }
 
     private boolean vendaValida(Venda venda, ArquivoClientes arquivoClientes) throws IOException {
-        boolean clienteCadastrado = false;
+        boolean clienteValido = false;
 
-        boolean vencimentoValido = venda.getDataVencimento().isAfter(venda.getDataVenda());
+        boolean vencimentoValido = !venda.getDataVencimento().isBefore(venda.getDataVenda());
 
-        for (Dado dado : arquivoClientes.getDadosArquivo()) {
-            if (dado.getCodigo() == venda.getCodigo()) {
-                clienteCadastrado = true;
-                break;
+        if (venda.getCodigoCliente() == -1 && venda.getTipo().equals("Vista")) {
+            clienteValido = true;
+        }else {
+            for (Dado dado : arquivoClientes.getDadosArquivo()) {
+                if (dado.getCodigo() == venda.getCodigoCliente()) {
+                    clienteValido = true;
+                    break;
+                }
             }
         }
 
-        return (clienteCadastrado && vencimentoValido);
+        return (clienteValido && vencimentoValido);
     }
 
-    public void gerarNotaFiscal(Dado venda, ArquivoClientes clientes) throws IOException {
+    public String gerarNotaFiscal(Dado venda, ArquivoClientes clientes) throws IOException {
         if (!vendaValida((Venda) venda, clientes)) throw new VendaInvalidaException("Vencimento e/ou cliente inválido(s)!");
 
-        String notaIdentificada = getDadoIdentificado(venda);
+        return getDadoIdentificado(venda);
+    }
 
+    public void gravarVenda(String notaFiscal) throws IOException {
         try {
             Files.writeString(
                     arquivo,
-                    notaIdentificada + "\n",
+                    notaFiscal + "\n",
                     StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE,
                     StandardOpenOption.APPEND

@@ -50,6 +50,24 @@ public class ArquivoProdutos extends Arquivo implements ManutencaoArquivos {
         }
     }
 
+    public Produto buscar(int codigo) throws IOException {
+        for (Dado dado : getDadosArquivo()) {
+            if (dado.getCodigo() == codigo) return (Produto) dado;
+        }
+        throw new CodigoDesconhecidoException("Produto não encontrado no banco de dados");
+    }
+
+    public boolean produtoCompravel(int codigo, int quantidade) throws IOException {
+        for (Dado dado : getDadosArquivo()) {
+            Produto produto = (Produto) dado;
+            if (produto.getCodigo() == codigo) {
+                return produto.getQntEstoque() >= quantidade;
+            }
+        }
+
+        throw new CodigoDesconhecidoException("Produto não encontrado no banco de dados");
+    }
+
     public List<String> produtosIrregulares() throws IOException {
         List<String> produtosIrregulares = new ArrayList<>();
 

@@ -2,6 +2,8 @@ package Arquivos;
 
 import Excecoes.RotaInvalidaException;
 import Modelos.Dado;
+import Modelos.ItemDeVenda;
+import Modelos.Produto;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -66,6 +68,25 @@ public class BancoDeDados {
 
     public List<String> consultarVendasPeriodo(LocalDate periodo1, LocalDate periodo2) throws IOException {
         return vendas.vendasPeriodo(periodo1, periodo2);
+    }
+
+    public String verificarVenda(Dado venda) throws IOException {
+        return vendas.gerarNotaFiscal(venda, clientes);
+    }
+
+    public void vender(String notaFiscalDeVenda, List<ItemDeVenda> itemDeVendas) throws IOException {
+        vendas.gravarVenda(notaFiscalDeVenda);
+
+        for (ItemDeVenda item : itemDeVendas) {
+            item.setCodigoVenda( Integer.parseInt(notaFiscalDeVenda.split(";")[0]));
+
+            Produto produto = produtos.buscar(item.getCodigoProduto());
+            produto.setQntEstoque(produto.getQntEstoque() - item.getQntVendida());
+
+            produtos.alterar(produto.getCodigo(), produto);
+
+            itemVendas.cadastrarProdutoNota(item);
+        }
     }
 
     public ArquivoClientes getClientes() {
