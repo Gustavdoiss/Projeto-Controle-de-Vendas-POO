@@ -1,6 +1,5 @@
 package Arquivos;
 
-import Excecoes.ArquivoVazioException;
 import Excecoes.AssociadoVendaException;
 import Excecoes.CodigoDesconhecidoException;
 import Modelos.Cliente;
@@ -16,27 +15,6 @@ import java.util.List;
 public class ArquivoClientes extends Arquivo implements ManutencaoArquivos {
     public ArquivoClientes(String arquivo) {
         super(arquivo);
-    }
-
-    public List<Dado> getDadosArquivo() throws IOException {
-        List<String> dadosString;
-        List<Dado> dados = new ArrayList<>();
-
-        try {
-            dadosString = Files.readAllLines(arquivo, StandardCharsets.UTF_8);
-
-            if (dadosString.isEmpty()) throw new ArquivoVazioException("Arquivo sem dados preenchidos.");
-
-            for (String dado : dadosString) {
-                String[] atributos = dado.split(";");
-                dados.add(new Cliente(atributos));
-            }
-
-        } catch (IOException erro) {
-            throw new IOException("Erro ao ler dados do arquivo!\n" + erro);
-        }
-
-        return dados;
     }
 
     @Override

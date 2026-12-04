@@ -1,15 +1,15 @@
 package Arquivos;
 
 import Excecoes.ArquivoVazioException;
-import Excecoes.CaminhoIncorretoException;
 import Modelos.Dado;
 
 import java.io.IOException;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Arquivo {
@@ -45,8 +45,30 @@ public abstract class Arquivo {
         return arquivo;
     }
 
-    public abstract List<Dado> getDadosArquivo() throws IOException;
-    
+    public List<Dado> getDadosArquivo() throws IOException {
+        List<String> dadosString;
+        List<Dado> dados = new ArrayList<>();
+
+        try {
+            dadosString = Files.readAllLines(arquivo, StandardCharsets.UTF_8);
+
+            if (dadosString.isEmpty()) throw new ArquivoVazioException("Arquivo sem dados preenchidos.");
+
+            for (String dado : dadosString) {
+                String[] atributos = dado.split(";");
+                Class<?> classe = Class.forName("Modelos." + getNomeArquivo());
+                Constructor<?> construtor = classe.getConstructor(java.lang.String[].class);
+                dados.add((Dado) construtor.newInstance( (Object) atributos));
+            }
+
+        } catch (IOException | ClassNotFoundException | NoSuchMethodException | InstantiationException |
+                 IllegalAccessException | InvocationTargetException erro) {
+            throw new IOException("Erro ao ler dados do arquivo!\n" + erro);
+        }
+
+        return dados;
+    }
+
     public String getDadoIdentificado(Dado dado) throws IOException {
         String dadoIdentificado;
 

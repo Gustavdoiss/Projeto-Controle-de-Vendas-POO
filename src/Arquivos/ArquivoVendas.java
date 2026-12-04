@@ -1,6 +1,5 @@
 package Arquivos;
 
-import Excecoes.ArquivoVazioException;
 import Excecoes.VendaInvalidaException;
 import Modelos.Dado;
 import Modelos.Venda;
@@ -16,28 +15,6 @@ import java.util.List;
 public class ArquivoVendas extends Arquivo {
     public ArquivoVendas(String arquivo) {
         super(arquivo);
-    }
-
-    @Override
-    public List<Dado> getDadosArquivo() throws IOException {
-        List<String> dadosString;
-        List<Dado> dados = new ArrayList<>();
-
-        try {
-            dadosString = Files.readAllLines(arquivo, StandardCharsets.UTF_8);
-
-            if (dadosString.isEmpty()) throw new ArquivoVazioException("Arquivo sem dados preenchidos.");
-
-            for (String dado : dadosString) {
-                String[] atributos = dado.split(";");
-                dados.add(new Venda(atributos));
-            }
-
-        } catch (IOException erro) {
-            throw new IOException("Erro ao ler dados do arquivo!\n" + erro);
-        }
-
-        return dados;
     }
 
     public List<String> getVendasString() throws IOException {
