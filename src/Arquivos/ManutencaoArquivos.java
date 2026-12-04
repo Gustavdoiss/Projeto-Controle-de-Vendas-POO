@@ -1,6 +1,5 @@
 package Arquivos;
 
-import Excecoes.CaminhoIncorretoException;
 import Modelos.Dado;
 
 import java.io.IOException;
