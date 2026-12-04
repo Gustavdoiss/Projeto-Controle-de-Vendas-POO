@@ -1,5 +1,7 @@
 package Modelos;
 
+import Excecoes.PalavraInvalidaException;
+
 import java.util.Locale;
 
 public class Cliente extends Dado {
@@ -8,6 +10,7 @@ public class Cliente extends Dado {
     private String telefone;
 
     public Cliente(String nome, String endereco, String telefone) {
+        if (nome.contains(";") || endereco.contains(";") || telefone.contains(";")) throw new PalavraInvalidaException("Palavra(s) com caratere(s) inválido(s)!");
         this.nome = nome;
         this.endereco = endereco;
         this.telefone = telefone;

@@ -59,7 +59,7 @@ public class ArquivoVendas extends Arquivo {
 
         for (Dado dado : getDadosArquivo()) {
             Venda venda = (Venda) dado;
-            if (venda.getDataVenda().isAfter(periodo1) && venda.getDataVenda().isBefore(periodo2)) {
+            if (!venda.getDataVenda().isBefore(periodo1) && !venda.getDataVenda().isAfter(periodo2)) {
                 vendasPeriodo.add(venda.toString());
             }
         }

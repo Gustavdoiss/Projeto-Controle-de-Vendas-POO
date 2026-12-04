@@ -44,7 +44,7 @@ public class ArquivoClientes extends Arquivo implements ManutencaoArquivos {
                 }
             }
 
-            return null;
+            throw new CodigoDesconhecidoException("Cliente não encontrado no banco de dados");
         }catch (IOException error) {
             throw new IOException("Não foi possível consultar o Cliente!\n" + error);
         }

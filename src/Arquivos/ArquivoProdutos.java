@@ -30,7 +30,7 @@ public class ArquivoProdutos extends Arquivo implements ManutencaoArquivos {
                     StandardOpenOption.APPEND
             );
         }catch (IOException erro) {
-            throw new IOException("Não foi possível encontrar cadastrar o Cliente!\n" + erro);
+            throw new IOException("Não foi possível encontrar cadastrar o Produto!\n" + erro);
         }
     }
 
@@ -44,7 +44,7 @@ public class ArquivoProdutos extends Arquivo implements ManutencaoArquivos {
                 }
             }
 
-            return null;
+            throw new CodigoDesconhecidoException("Produto não encontrado no banco de dados");
         }catch (IOException error) {
             throw new IOException("Não foi possível consultar o Produto!\n" + error);
         }
@@ -112,7 +112,7 @@ public class ArquivoProdutos extends Arquivo implements ManutencaoArquivos {
 
             sobrescreverArquivo(produtosString);
 
-            if (!found) throw new CodigoDesconhecidoException("Cliente não encontrado no banco de dados");
+            if (!found) throw new CodigoDesconhecidoException("Produto não encontrado no banco de dados");
         }catch (IOException error) {
             throw new IOException("Não foi possível excluir o dado!\n" + error);
         }

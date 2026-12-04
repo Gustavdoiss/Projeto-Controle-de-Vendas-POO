@@ -1,5 +1,7 @@
 package Modelos;
 
+import Excecoes.PalavraInvalidaException;
+
 import java.util.Locale;
 
 public class Produto extends Dado {
@@ -10,6 +12,12 @@ public class Produto extends Dado {
     private int estoqueMin;
 
     public Produto(String descricao, double valorCompra, double valorVenda, int qntEstoque, int estoqueMin) {
+        if (descricao.length() > 30) {
+            throw new PalavraInvalidaException("Descrição com mais de 30 caracteres!");
+        }else if (descricao.contains(";")) {
+            throw new PalavraInvalidaException("Descrição com caractere inválido!");
+        }
+
         this.descricao = descricao;
         this.valorCompra = valorCompra;
         this.valorVenda = valorVenda;
